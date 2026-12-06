@@ -95,10 +95,10 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn projects_lists_four_links() {
+    async fn projects_lists_five_links() {
         let (status, body) = get("/projects").await;
         assert_eq!(status, StatusCode::OK);
-        assert_eq!(body.matches("<a href=\"/projects/").count(), 4);
+        assert_eq!(body.matches("<a href=\"/projects/").count(), 5);
     }
 
     #[tokio::test]

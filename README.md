@@ -25,8 +25,9 @@ npx wrangler@4 deploy          # -> rusmir-portfolio-next.<account>.workers.dev
 ## Content
 
 Case studies live in `content/systems/<slug>.md`: TOML front matter between `+++` lines, then Markdown.
-`<!-- decision:N -->` places the N-th `[[decisions]]` entry in the body. `build.rs` validates and renders
-them at compile time; bad content fails the build.
+`<!-- decision:N -->` places the N-th `[[decisions]]` entry in the body. Each case study has a `track`
+(`backend`, `product`, `tooling`) and a `status`, and every metric names the file in its project's repository
+it comes from. `build.rs` validates and renders them at compile time; bad content fails the build.
 
 ## Licence
 

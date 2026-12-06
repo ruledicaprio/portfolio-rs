@@ -1,10 +1,11 @@
 +++
 title = "Vikendica Meri"
 tagline = "A booking site on Cloudflare's edge, with the failure modes chosen deliberately."
-order = 4
+order = 3
 role = "Architect and sole engineer"
-period = "2025"
+period = "2025 — present"
 status = "production"
+track = "product"
 domain = "Edge computing · zero-trust access"
 repo = "https://github.com/ruledicaprio/vikendica-meri"
 stack = ["Cloudflare Workers", "D1", "Cloudflare Access", "Three.js", "Vite", "Turnstile"]
@@ -24,8 +25,14 @@ source = "worker/index.js"
 [[metrics]]
 label = "Database"
 value = "D1"
-note = "Availability, bookings, iCal export."
-source = "wrangler.jsonc"
+note = "Booking requests, iCal blocks, push subscriptions."
+source = "migrations/"
+
+[[metrics]]
+label = "Owner alerts"
+value = "Web Push"
+note = "RFC 8291/8292 on Web Crypto, no dependency; the manager panel installs on a phone."
+source = "worker/push.js"
 
 [[decisions]]
 title = "Routing config is load-bearing, and says so"

@@ -10,10 +10,22 @@ Where these differ from [plan.md](plan.md), these win.
 | Repo | `portfolio-rs` at `$PROJECTS_ROOT\portfolio-rs`; GitHub `ruledicaprio/portfolio-rs`, public, created 2026-12-06 |
 | Hosting | Cloudflare Workers via `workers-rs` (assumed; owner did not object) |
 | Experience | The site says **13 years** (the Astro hero says "Fourteen years"; not to be carried over) |
-| Case studies | The 7 in [plan.md](plan.md#content-inventory); mailbox-digest left out for now |
+| Case studies | The 7 in [plan.md](plan.md#content-inventory); mailbox-digest left out for now. Revised below for Stage 2 |
 | Licence | Code `MIT OR Apache-2.0` (`LICENSE-MIT`, `LICENSE-APACHE`). `content/` and images: all rights reserved, stated in the README |
-| Working mode | One stage per prompt; work stays uncommitted until the owner reviews |
+| Working mode | One stage per prompt. A stage is pushed to its own branch (`stage-N-<title>`) for review; it reaches `main` only when the owner accepts it |
 | Git identity | `ruledicaprio <rusmirskopljak@gmail.com>`, set in the repo. No AI attribution lines in commits or PRs |
+
+## Owner decisions (2026-12-06, Stage 2 rework)
+
+| Topic | Decision |
+|---|---|
+| Facts | Every fact is checked against the project's current repository before it is published, not copied from the Astro site. Result and audited commits: [content-audit.md](content-audit.md) |
+| Metric sources | A `source` is a path in the project's repository. A figure that lives only in a production database is left out until a checked-in file carries it |
+| Tracks | Each case study has one `track`: `backend` (alarmi, SynthPass), `product` (Vikendica Meri), `tooling` (rusttask, DXF Agent Workbench). alarmi is end to end (ingest, transformation, dashboard) and is shown under `backend` |
+| Status | New status `development`, shown as "in development". DXF Agent Workbench moves from `released` to `development`, period `2025 — present` |
+| rusttask | Pulled forward from Stage 8 into Stage 2 |
+| Order | 1 alarmi, 2 SynthPass, 3 Vikendica Meri, 4 rusttask, 5 DXF Agent Workbench |
+| Stage 3 | Runs in a new session from [handoff.md](handoff.md) |
 
 ## Technical decisions
 
@@ -26,6 +38,7 @@ Where these differ from [plan.md](plan.md), these win.
 | Content (Stage 2) | `build.rs` parses and validates front matter, renders Markdown to HTML, emits `&'static` Rust data | Bad content fails the build, not a page; no Markdown or TOML parser in the Worker |
 | Markdown options | `pulldown-cmark` with tables and smart punctuation | Astro renders MDX with GFM tables and smartypants by default; the ported prose renders the same (curly quotes, dashes) |
 | Island markers | `<!-- island:name -->` passes through as an HTML comment | Renders nothing until Stage 5, and stays findable in the output |
+| Track and status | `track` and `status` are closed enums in `build.rs` and `src/content.rs`; an unknown value or a missing `track` fails the build | Stage 3 groups and Stage 4 filters by them, so a typo must not create a new group |
 
 ## Environment findings (laptop)
 

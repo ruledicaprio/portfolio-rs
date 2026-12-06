@@ -24,6 +24,7 @@ struct FrontMatter {
     role: String,
     period: String,
     status: Status,
+    track: Track,
     domain: String,
     repo: Option<String>,
     stack: Vec<String>,
@@ -38,7 +39,16 @@ struct FrontMatter {
 enum Status {
     Production,
     Released,
+    Development,
     Prototype,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "lowercase")]
+enum Track {
+    Backend,
+    Product,
+    Tooling,
 }
 
 #[derive(Deserialize)]
@@ -194,9 +204,10 @@ fn emit(entries: &[Entry]) -> String {
         );
         let _ = writeln!(
             s,
-            "period: {:?}, status: Status::{:?}, domain: {:?}, repo: {:?},",
+            "period: {:?}, status: Status::{:?}, track: Track::{:?}, domain: {:?}, repo: {:?},",
             fm.period,
             fm.status,
+            fm.track,
             fm.domain,
             fm.repo.as_deref()
         );

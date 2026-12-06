@@ -38,25 +38,27 @@ One stage per prompt. Full specs and status: [stages.md](stages.md).
 | Stage | Title |
 |---|---|
 | 1 | Scaffold: Axum on workers-rs, `/` and `/healthz`, `wrangler dev` |
-| 2 | Content layer: schema, build-time loader, 4 case studies ported, `/projects`, `/projects/{slug}` |
+| 2 | Content layer: schema with `track` and `status`, build-time loader, 5 case studies checked against their repos, `/projects`, `/projects/{slug}` |
 | 3 | Layout and Tailwind: port the Astro "Console" look |
 | 4 | HTMX: filter and sort projects, partials |
 | 5 | Islands: MRZ WASM, genset GLB viewer, NOC demo |
 | 6 | CV page with print CSS and PDF, OG tags, sitemap, CSP headers |
 | 7 | CI (`cargo test`, `clippy`, size budget) and deploy |
-| 8 | New case studies: rusttask, bht-grid-oracle, llm.asm AVX1 port |
+| 8 | New case studies: bht-grid-oracle, llm.asm AVX1 port |
 
 ## Content inventory
 
-| Case study | Source repo | Port from | Stage |
-|---|---|---|---|
-| Alarm & Telemetry Platform (alarmi) | `ruledicaprio/alarmi` (private) | `rusmirskopljak.com/src/content/systems/alarmi.mdx` | 2 |
-| SynthPass | `ruledicaprio/SynthPass` (public, `mrz` on crates.io) | `.../synthpass.mdx` | 2 |
-| DXF Agent Workbench | `ruledicaprio/dxf-agent-workbench` (public) | `.../dxf-workbench.mdx` | 2 |
-| Vikendica Meri | `ruledicaprio/vikendica-meri` (public) | `.../vikendica.mdx` | 2 |
-| rusttask | `ruledicaprio/rusttask` | new; facts from its `docs/` | 8 |
-| bht-grid-oracle / solar-rfp-engine | `ruledicaprio/solar-rfp-engine` | new | 8 |
-| llm.asm AVX1 port | PR #53 to `alesha-pro/llm.asm` | new; framed as a contribution, not an own project | 8 |
+Order and tracks as decided on 2026-12-06 ([decisions.md](decisions.md#owner-decisions-2026-12-06-stage-2-rework)).
+
+| # | Case study | Track | Status | Source repo | Written from | Stage |
+|---|---|---|---|---|---|---|
+| 1 | Alarm & Telemetry Platform (alarmi) | backend | production | `ruledicaprio/alarmi` (private) | Astro `alarmi.mdx`, facts refreshed from the repo | 2 |
+| 2 | SynthPass | backend | released | `ruledicaprio/SynthPass` (public, `mrz` on crates.io) | Astro `synthpass.mdx`, facts refreshed | 2 |
+| 3 | Vikendica Meri | product | production | `ruledicaprio/vikendica-meri` (public) | Astro `vikendica.mdx`, facts refreshed | 2 |
+| 4 | rusttask | tooling | development | `ruledicaprio/rusttask` (public) | new; its `docs/` and measurements | 2 |
+| 5 | DXF Agent Workbench | tooling | development | `ruledicaprio/dxf-agent-workbench` (public) | Astro `dxf-workbench.mdx` | 2 |
+| | bht-grid-oracle / solar-rfp-engine | | | `ruledicaprio/solar-rfp-engine` | new | 8 |
+| | llm.asm AVX1 port | | | PR #53 to `alesha-pro/llm.asm` | new; framed as a contribution, not an own project | 8 |
 
 Left out by owner decision: mailbox-digest (for now), ocr-b (must stay private: ISO material), docs-realm and
 analiza-zaliha (BH Telecom internal documents), dsh-router, cacti-build, bht-work-pc-rp021 (own tooling).

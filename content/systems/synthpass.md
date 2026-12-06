@@ -5,6 +5,7 @@ order = 2
 role = "Architect and sole engineer"
 period = "2025 — present"
 status = "released"
+track = "backend"
 domain = "Document intelligence · local inference"
 repo = "https://github.com/ruledicaprio/SynthPass"
 stack = ["Rust", "WebAssembly", "ocrs / rten", "llama.cpp", "Axum", "ICAO 9303"]
@@ -29,8 +30,8 @@ source = "crates/mrz/Cargo.toml"
 
 [[metrics]]
 label = "Workspace"
-value = "12 crates"
-note = "Parser, OCR, LLM, generator, benchmark, server, CLI."
+value = "15 crates"
+note = "Parser, image prep, OCR, LLM, generator, layout, benchmark, server, CLI."
 source = "Cargo.toml"
 
 [[metrics]]
@@ -51,7 +52,7 @@ verification = "A closed-loop harness — synthpass-gen renders seed-determinist
 title = "Keep the parser free of dependencies so it can go anywhere"
 context = "The MRZ parser needed to run in three places: a native CLI, a server, and a browser. Anything it pulls in has to compile to wasm32 and survive an air-gapped build."
 options = ["One crate with the conveniences — serde, chrono, error libraries — always on", "Separate native and wasm implementations", "A core crate with zero required dependencies and everything else behind feature flags"]
-decision = "crates/mrz has no mandatory dependencies at all — serde and zeroize are optional features, and the crate is deliberately clock-free so date handling cannot vary by target. The WASM binding never enables zeroize. The result is a 156 KB .wasm with no JS shim beyond wasm-bindgen's."
+decision = "crates/mrz has no mandatory dependencies at all — serde and zeroize are optional features, and the crate is deliberately clock-free so date handling cannot vary by target. The WASM binding never enables zeroize. The browser build, which now also carries the image preprocessing, is a 263 KB .wasm (112 KB gzipped) with no JS shim beyond wasm-bindgen's."
 tradeoff = "Some ergonomics are hand-rolled that a dependency would have supplied, and the century-pivot logic for two-digit years needs its own guard because there is no clock to ask. That guard is a CI check, not a comment."
 verification = "Published to crates.io with a documented semver policy; property tests via proptest; scripts/check-century-pivot.sh runs in CI."
 

@@ -1,10 +1,11 @@
 +++
 title = "DXF Agent Workbench"
 tagline = "Orthographic projections of million-face engineering meshes, as a pure function."
-order = 3
+order = 5
 role = "Architect and sole engineer"
-period = "2025"
-status = "released"
+period = "2025 — present"
+status = "development"
+track = "tooling"
 domain = "CAD geometry · engineering drawings"
 repo = "https://github.com/ruledicaprio/dxf-agent-workbench"
 stack = ["Python 3.9+", "trimesh", "numpy", "ezdxf", "matplotlib", "OpenCV", "MCP"]
