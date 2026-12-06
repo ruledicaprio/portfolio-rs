@@ -31,9 +31,9 @@ Where these differ from [plan.md](plan.md), these win.
   `@argfile`; those versions expand it and spawn `rustc.exe` with ~44,000 characters (limit 32,767), failing
   on `web-sys`. Fixed in 0.20.0 (mozilla/sccache PR #3026). Laptop updated 0.18.0 → 0.21.0 via scoop on
   2026-12-06 and verified with a wasm build of `web-sys` through sccache. Desktop
-  (`D:\DevCache\cargo\bin\sccache.exe`) was on the same old version; its `cargo install sccache --locked`
-  built but could not replace the running exe (`os error 5`), because the build itself ran through that
-  sccache. Install with the sccache server stopped and the wrapper off.
+  (`D:\DevCache\cargo\bin\sccache.exe`) updated by the owner the same day; the first
+  `cargo install sccache --locked` could not replace the running exe (`os error 5`), so install with
+  `sccache --stop-server` and the wrapper off.
 - `RUSTC_WRAPPER` is a user environment variable on the laptop (scoop shim), and an env var beats any
   `.cargo/config.toml`. The repo-local `.cargo/config.toml` with `rustc-wrapper = ""` was a workaround and is
   no longer needed after the sccache update; the owner deletes it (Claude's remote tools may not write
@@ -58,4 +58,4 @@ Approved 2026-12-06 for Stage 2: `askama` 0.16 (runtime, MIT OR Apache-2.0);
 
 ## Open
 
-- alarmi pins sccache: raise the pin to >= 0.20 (see "Environment findings").
+- alarmi pins sccache: raise the pin to >= 0.20. Tracked in an issue in `ruledicaprio/alarmi`.

@@ -11,19 +11,20 @@
 
 - Repo: `C:\Users\Rusmir\Projects\portfolio-rs` (laptop), branch `main`, identity
   `ruledicaprio <rusmirskopljak@gmail.com>`. GitHub: https://github.com/ruledicaprio/portfolio-rs (public).
-- Stage 1 works on the laptop: `npx -y wrangler@4 dev` serves `/` and `/healthz` at http://localhost:8787.
+- Stage 1 is done: `npx -y wrangler@4 dev` serves `/` and `/healthz` at http://localhost:8787; `cargo test` 3/3.
+- Before starting, confirm `git log --oneline origin/main` shows the Stage 1 commit and the docs commit.
 - Source of the content to port: `C:\Users\Rusmir\Projects\rusmirskopljak.com` (Astro, live as Worker
   `rusmir-portfolio` at https://rusmir-portfolio.iot-pages.workers.dev).
+- sccache is 0.21.0 on both machines; wasm builds go through it without a workaround.
 
-## Owner actions outstanding
+## Settled for Stage 2
 
-- [ ] Delete `.cargo/config.toml`, commit Stage 1 and docs, push to `origin main`.
-- [ ] Desktop: finish the sccache update (install failed on a locked exe; see decisions.md).
-- [ ] alarmi: raise its pinned sccache to >= 0.20 (reminder for the alarmi project).
+- Dependencies approved: `askama` 0.16; build-only `serde`, `toml`, `pulldown-cmark`.
+- Licence: code `MIT OR Apache-2.0`; `content/` and images all rights reserved. Files are part of Stage 2.
 
-## Questions for the owner before Stage 2 code
+## Outside this repo
 
-None. Stage 2 dependencies and the licence are approved.
+- alarmi: raise its pinned sccache to >= 0.20. Tracked in an issue in `ruledicaprio/alarmi`.
 
 ## Next session
 

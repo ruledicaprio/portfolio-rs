@@ -22,7 +22,7 @@ One stage per prompt. A stage is closed only when the owner accepts it. Goal, st
 - `wrangler.toml`: Worker `rusmir-portfolio-next`, build via `worker-build`.
 - Measured: wasm 342 KB, 106 KB gzipped (release, wasm-opt).
 - Verified: `cargo test` 3/3 and `clippy -D warnings` clean; `wrangler dev` 200/200/404 in the Linux
-  workspace; `cargo test` and `wrangler dev` on the laptop.
+  workspace; `cargo test` and `wrangler dev` on the laptop. Accepted by the owner 2026-12-06.
 
 ## Stage 2: content layer
 
