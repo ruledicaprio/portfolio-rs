@@ -9,7 +9,7 @@ One stage per prompt. A stage is closed only when the owner accepts it. Goal, st
 | 2 | Content layer | 5 case studies, checked against their repos, render at `/projects/{slug}` under `wrangler dev`; tests and clippy pass | in review, branch `stage-2-content-layer` |
 | 3 | Layout and Tailwind | Pages match the Astro "Console" look side by side; projects grouped by track | next, new session |
 | 4 | HTMX | `/projects` filters by domain and stack through partials, and works without JS | not started |
-| 5 | Islands | MRZ WASM, genset GLB and NOC demo run under the CSP | not started |
+| 5 | Islands and demos | The demos listed in the Stage 5 section run on their pages under the CSP, within the size budget | not started |
 | 6 | CV, meta, headers | `/cv` prints to PDF; OG tags, sitemap and CSP headers in place | not started |
 | 7 | CI and deploy | GitHub Actions green; `rusmir-portfolio-next` live on workers.dev | not started |
 | 8 | New case studies | bht-grid-oracle and llm.asm AVX1 port published (rusttask moved to Stage 2) | not started |
@@ -100,14 +100,14 @@ Styling, grouping by track on the page, HTMX, islands, bht-grid-oracle and llm.a
 
 ### Result (2026-12-06, awaiting owner review)
 
-- Measured: wasm 397 KB, **127 KB gzipped** (release, wasm-opt; KB = 1024 bytes as for Stage 1); Stage 1
+- Measured: wasm 398 KB, **127 KB gzipped** (release, wasm-opt; KB = 1024 bytes as for Stage 1); Stage 1
   was 342 KB / 106 KB. The first Stage 2 pass with four case studies measured 390 KB / 124 KB.
 - `cargo test` 11/11 and `clippy --all-targets -D warnings` clean, in the Linux workspace and on the laptop.
   `wrangler dev` on the laptop: `/`, `/healthz`, `/projects`, the 5 case studies 200, `/projects/nope` 404.
 - `build.rs` rejects, each tried by hand: duplicate `order`, empty `source`, a decision marker twice, missing
   or out of range, an unknown `status`, an unknown field, a missing `track`, an unknown `track`.
-- Open for the owner, listed in [content-audit.md](content-audit.md): DXF metrics that cite the untracked
-  `output/meta.json`; owner-stated alarmi production figures without a checked-in source.
+- alarmi production figures from an owner-run query, 2026-12-06: [sources/alarmi-2026-12-06.md](sources/alarmi-2026-12-06.md).
+  DXF stays as it is by owner decision.
 
 ## Stage 3: layout and Tailwind
 
@@ -153,3 +153,29 @@ HTMX and filtering (Stage 4), islands (Stage 5), CSP and other headers, OG, site
 - `cargo test` and `clippy -D warnings` pass; templates still render without the CSS.
 - CSS and font bytes recorded; wasm size recorded next to Stage 2's.
 - `wrangler dev` on the laptop serves the styled pages.
+
+## Stage 5: islands and demos
+
+Demo list decided by the owner on 2026-12-06; the build details are settled when Stage 5 starts. Each demo
+is a small island on the case-study page it belongs to, loaded when it scrolls into view.
+
+| Demo | Page | What | Notes |
+|---|---|---|---|
+| Live MRZ parse | home, SynthPass | The `mrz-wasm` build parses a typed or pasted MRZ in the browser | Same crate as SynthPass; 263 KB, 112 KB gzipped at `66402de`. Astro reference: `MrzTerminal.tsx` |
+| MRZ letter flip | SynthPass | Change one character of a sample MRZ and watch the check digits and the verdict change | Same wasm, no extra bytes beyond the UI |
+| MRZ Transcription Review | SynthPass | The owner's artifact (claude.ai `9WbBhtfGXCF9E7ojQS3yo9`): hand-transcribed MRZ of checksum-failed specimens with the parser's verdicts | Shows document images and names. Publish an image only with the official specimen source it came from, linked; otherwise use `synthpass-gen` specimens |
+| MRZ Coverage Map | SynthPass | The owner's artifact `FQhUfbmBQmXhc6WSkngFTk` | |
+| OCR-B Cell Bench | SynthPass | The owner's artifact `H1Evfwg7k5aay5HqG3xRGw` | Embeds an OCR-B font under SIL OFL 1.1; keep its notice |
+| Typed API paths | alarmi | Code excerpts: a `wire.rs` reply struct, the TypeScript type `ts-rs` generates from it (about 300 files in `web/src/gen`), and the typed client call; with a static mockup of the screen it feeds | alarmi is private: the excerpts are published by owner decision. Use RFC 5737 addresses in anything shown |
+| NOC demo, overcount simulation | alarmi | Astro's `/demo/noc` and `StreamSim`, synthetic data | Astro reference: `src/pages/demo/noc.astro`, `src/data/noc-demo.json` |
+| Ingestion spine, latency chart | alarmi, SynthPass | Static diagram and chart from Astro (`IngestionSpine.astro`, `LatencyChart.astro`) | No script needed |
+| Skeleton recording | rusttask | A short screen recording of the Slint and egui skeletons, beside code excerpts | Not a web build: the collector reads Windows processes. Video with a poster frame, loaded on demand |
+| CAD viewer | DXF Agent Workbench | Astro's `CadCanvas`: the genset GLB in three.js, imported lazily | As it is; no new measurement run |
+
+Constraints for all demos:
+
+- Nothing loads from a third-party host: the three artifacts load IBM Plex from Google Fonts, which is replaced
+  by self-hosted files or the site's fonts.
+- No `style` attributes and no inline scripts without a hash: Stage 6 sets a CSP without `unsafe-inline`.
+- Bytes recorded per demo; first-load JS stays within a budget set at the start of the stage (Astro checked
+  60 KB with `scripts/check-budget.mjs`).

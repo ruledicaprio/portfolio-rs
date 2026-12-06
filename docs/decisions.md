@@ -20,12 +20,14 @@ Where these differ from [plan.md](plan.md), these win.
 | Topic | Decision |
 |---|---|
 | Facts | Every fact is checked against the project's current repository before it is published, not copied from the Astro site. Result and audited commits: [content-audit.md](content-audit.md) |
-| Metric sources | A `source` is a path in the project's repository. A figure that lives only in a production database is left out until a checked-in file carries it |
+| Metric sources | A `source` is a path in the project's repository, or `production database, <date>` for a figure that lives only in production. Production figures come from an owner-run, totals-only query; the query and its output are kept in `docs/sources/` (first: [alarmi-2026-12-06.md](sources/alarmi-2026-12-06.md)) |
 | Tracks | Each case study has one `track`: `backend` (alarmi, SynthPass), `product` (Vikendica Meri), `tooling` (rusttask, DXF Agent Workbench). alarmi is end to end (ingest, transformation, dashboard) and is shown under `backend` |
 | Status | New status `development`, shown as "in development". DXF Agent Workbench moves from `released` to `development`, period `2025 — present` |
 | rusttask | Pulled forward from Stage 8 into Stage 2 |
 | Order | 1 alarmi, 2 SynthPass, 3 Vikendica Meri, 4 rusttask, 5 DXF Agent Workbench |
 | Stage 3 | Runs in a new session from [handoff.md](handoff.md) |
+| DXF Agent Workbench | Stays as it is: "just a tool". No new measurement run; its figures stay as on the Astro page; its demo is the existing CAD viewer |
+| Demos (Stage 5) | MRZ artifacts and live MRZ, alarmi typed API paths as code excerpts with a mockup, rusttask as a screen recording, DXF as the existing CAD viewer. List in [stages.md](stages.md#stage-5-islands-and-demos) |
 
 ## Technical decisions
 

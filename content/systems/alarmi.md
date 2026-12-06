@@ -10,10 +10,28 @@ domain = "Industrial telemetry · telecom power infrastructure"
 stack = ["Rust", "Tokio", "Axum", "PostgreSQL 16", "TimescaleDB", "Modbus TCP", "SNMP", "MQTT", "TypeScript", "React 18", "Ant Design 6", "MapLibre GL", "Vite"]
 
 [[metrics]]
-label = "NetEco sites"
-value = "823"
-note = "816 of them connected; alarms and power telemetry from Huawei's NBI."
-source = "docs/plans/NETECO_TELEMETRY_STAGES.md"
+label = "Sites"
+value = "5,804"
+note = "In the registry, with 25,654 network elements and 1,254 links."
+source = "production database, 2026-12-06"
+
+[[metrics]]
+label = "Polled devices"
+value = "475"
+note = "14 device types: rectifier controllers, gensets, PV, PDUs, cooling."
+source = "production database, 2026-12-06"
+
+[[metrics]]
+label = "Measurements"
+value = "~148 M"
+note = "90 days of readings in TimescaleDB; the whole database is 8.77 GB."
+source = "production database, 2026-12-06"
+
+[[metrics]]
+label = "Alarm episodes"
+value = "~247 k"
+note = "Two years of raise→clear intervals, from ~503 k raw transitions kept 90 days."
+source = "production database, 2026-12-06"
 
 [[metrics]]
 label = "Alarm sources"

@@ -13,13 +13,13 @@
 
 - Repo: `C:\Users\Rusmir\Projects\portfolio-rs` (laptop), identity `ruledicaprio <rusmirskopljak@gmail.com>`.
   GitHub: https://github.com/ruledicaprio/portfolio-rs (public).
-- `main`: `fc274e1` Stage 1. Stage 2 is on branch **`stage-2-content-layer`**, two commits: the first pass
-  (`c1b6b6d`) and the rework on top of it. No pull request; the owner reviews the branch and merges.
+- `main`: `fc274e1` Stage 1. Stage 2 is on branch **`stage-2-content-layer`**: the first pass (`c1b6b6d`),
+  the rework, and doc and figure commits on top. No pull request; the owner reviews the branch and merges.
 - Stage 2 is **in review, not accepted**. Before starting Stage 3, ask whether it was accepted and merged, and
   branch Stage 3 from wherever Stage 2 ended up (`main` after a merge, else `stage-2-content-layer`).
 - Verified at the end of this session, on the laptop: `cargo test` 11/11, `cargo clippy --all-targets -- -D
   warnings` clean, `npx -y wrangler@4 dev` serves `/`, `/healthz`, `/projects` and the 5 case studies, 404 for
-  an unknown slug. Wasm 397 KB, 127 KB gzipped.
+  an unknown slug. Wasm 398 KB, 127 KB gzipped.
 
 ## What Stage 2 delivers
 
@@ -33,21 +33,24 @@
 ## Decided this session
 
 - Facts are checked against each project's current repository, not copied from Astro. A metric's `source` is a
-  path in that repository; production-only figures wait for a checked-in file.
+  path in that repository, or `production database, <date>` with the owner-run query and its output in
+  `docs/sources/` (alarmi: [sources/alarmi-2026-12-06.md](sources/alarmi-2026-12-06.md)).
 - Tracks: `backend` (alarmi, SynthPass), `product` (Vikendica Meri), `tooling` (rusttask, DXF Agent Workbench).
 - New status `development` ("in development"): rusttask and DXF Agent Workbench.
 - rusttask moved from Stage 8 into Stage 2. Order: alarmi, SynthPass, Vikendica Meri, rusttask, DXF.
 - Each stage is pushed to `stage-N-<title>` for review; `main` only after the owner accepts.
+- DXF Agent Workbench stays as it is: no new measurement run.
+- Stage 5 demo list: MRZ live parse and letter flip, the three MRZ artifacts, alarmi typed API paths as code
+  excerpts with a mockup, the NOC demo, a rusttask screen recording, the DXF CAD viewer
+  ([stages.md](stages.md#stage-5-islands-and-demos)).
 
 ## Open for the owner
 
-- The 5 pages and [content-audit.md](content-audit.md) are unread. rusttask's prose is new writing.
-- DXF: three metrics cite `output/meta.json`, a run output that is not tracked;
-  `benchmark_results/benchmark.json` is tracked and says 118.79 s where the page says 153.7 s.
-- alarmi: production figures (585 Modbus devices, ~71 M measurements, Ignition 400+ sites, U2020 dry
-  contacts on 1,800 sites) are left out for lack of a checked-in source. A generated stats file in the alarmi
-  repo would make them citable.
+- The 5 pages and [content-audit.md](content-audit.md) are unread. rusttask's prose is new writing, and
+  alarmi's metrics now come from the 2026-12-06 production query.
 - The alarmi page links to `/demo/noc`, which exists only on the Astro site until Stage 5.
+- MRZ Transcription Review shows document images with names: for Stage 5, each image needs the official
+  specimen source it came from, or a synthetic replacement.
 
 ## Stage 3: next session
 

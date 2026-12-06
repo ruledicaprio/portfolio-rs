@@ -17,17 +17,18 @@ The laptop clones match these commits, except `vikendica-meri`, whose local `mai
 
 ## Rule for metrics
 
-A metric's `source` is a path in the project's repository at the audited commit. A production figure that
-lives only in Rocky's database (device counts, measurement totals) is left out until a checked-in file
-carries it.
+A metric's `source` is a path in the project's repository at the audited commit, or
+`production database, <date>` for a figure that exists only in production. Those come from an owner-run,
+totals-only query whose text and output are in [sources/](sources/).
 
 ## alarmi
 
 | Metric | Was | Now | Source |
 |---|---|---|---|
-| Sites | 769 sites modelled, `docs/DATA_MODEL.md` | 823 NetEco sites, 816 connected | `docs/plans/NETECO_TELEMETRY_STAGES.md` |
-| Devices configured | 300, `config/devices.toml` | dropped: the file is no longer tracked | |
-| Historical corpus | 170,711 events, `events.tsv` | dropped: the file is no longer in the repo | |
+| Sites | 769 sites modelled, `docs/DATA_MODEL.md` | 5,804 sites; 25,654 network elements; 1,254 links | production, 2026-12-06 |
+| Devices | 300 configured, `config/devices.toml` (no longer tracked) | 475 enabled polled devices, 14 types | production, 2026-12-06 |
+| Measurements | | ~148 M (90 days); database 8.77 GB | production, 2026-12-06 |
+| Historical corpus | 170,711 events, `events.tsv` (no longer in the repo) | ~247 k episodes (2 y) from ~503 k raw transitions (90 d) | production, 2026-12-06 |
 | Alarm sources | | 21 sources; 19 classes plus `UNCLASSIFIED`; 5 severities | `crates/normalize/src/types.rs` |
 | Poll cadence | 120 s, `config/poller.toml` | unchanged; file is now the `.example` | `config/poller.toml.example` |
 | API routes | 78, in the Rust metric's note | 190 behind the access check; 20 reports | `docs/API_ROUTES.md` |
@@ -53,8 +54,9 @@ Prose and decisions:
 - Track `backend`. The project is end to end (ingest, transformation, dashboard); presented under backend
   by owner decision.
 
-Not used, owner-stated figures without a checked-in source: 585 Modbus devices, ~71 million measurements,
-Ignition from 400+ sites, U2020 dry contacts from 1,800 sites.
+Production figures: [sources/alarmi-2026-12-06.md](sources/alarmi-2026-12-06.md), query and output. They
+replace the owner's November figures (585 Modbus devices, ~71 million measurements), which are not used.
+The 823 NetEco sites from the plan document are no longer shown.
 
 ## SynthPass
 
@@ -95,12 +97,12 @@ the page says that no footprint is measured yet and that the UI stack is not cho
 - Status `released` → `development`, period `2025` → `2025 — present`, by owner decision. The repository
   has no commit after 2026-08-20.
 - Track `tooling`.
-- Open: three metrics cite `output/meta.json`, which is a run output and not tracked in the repository.
-  Two tracked files disagree with the page and with each other:
+- Owner decision 2026-12-06: the page stays as it is, figures included ("just a tool"); no new run. For the
+  record, three metrics cite `output/meta.json`, a run output not tracked in the repository, and two tracked
+  files disagree with the page and with each other:
   `benchmark_results/benchmark.json` (1,996,727 faces, 1,991,425 edges, 118.79 s total) and
   `examples/meta.json` (`FG_Wilson_P_22-6-model.dxf`, 171 MB: 1,996,725 faces, 1,995,544 edges,
-  212.55 s). The page says 1,996,727 faces, 1,991,425 edges, 153.7 s. Unchanged until the owner decides
-  which run the page reports, or a fresh run is committed.
+  212.55 s). The page says 1,996,727 faces, 1,991,425 edges, 153.7 s.
 
 ## Order
 
