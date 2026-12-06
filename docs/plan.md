@@ -40,7 +40,7 @@ One stage per prompt. Full specs and status: [stages.md](stages.md).
 | 1 | Scaffold: Axum on workers-rs, `/` and `/healthz`, `wrangler dev` |
 | 2 | Content layer: schema with `track` and `status`, build-time loader, 5 case studies checked against their repos, `/projects`, `/projects/{slug}` |
 | 3 | Layout and Tailwind: port the Astro "Console" look |
-| 4 | HTMX: filter and sort projects, partials |
+| 4 | HTMX: filter projects by track, domain and stack, sort, partials |
 | 5 | Islands and demos: MRZ (live parse, letter flip, the three MRZ artifacts), alarmi typed API excerpts and NOC demo, rusttask recording, DXF CAD viewer |
 | 6 | CV page with print CSS and PDF, OG tags, sitemap, CSP headers |
 | 7 | CI (`cargo test`, `clippy`, size budget) and deploy |

@@ -8,7 +8,7 @@ One stage per prompt. A stage is closed only when the owner accepts it. Goal, st
 | 1 | Scaffold | `cargo test` passes and `wrangler dev` serves `/` and `/healthz` on the laptop | done 2026-12-06 |
 | 2 | Content layer | 5 case studies, checked against their repos, render at `/projects/{slug}` under `wrangler dev`; tests and clippy pass | in review, branch `stage-2-content-layer` |
 | 3 | Layout and Tailwind | Pages match the Astro "Console" look side by side; projects grouped by track | next, new session |
-| 4 | HTMX | `/projects` filters by domain and stack through partials, and works without JS | not started |
+| 4 | HTMX | `/projects` filters by track, domain and stack through partials, and works without JS | not started |
 | 5 | Islands and demos | The demos listed in the Stage 5 section run on their pages under the CSP, within the size budget | not started |
 | 6 | CV, meta, headers | `/cv` prints to PDF; OG tags, sitemap and CSP headers in place | not started |
 | 7 | CI and deploy | GitHub Actions green; `rusmir-portfolio-next` live on workers.dev | not started |
