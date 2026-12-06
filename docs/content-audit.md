@@ -96,8 +96,11 @@ the page says that no footprint is measured yet and that the UI stack is not cho
   has no commit after 2026-08-20.
 - Track `tooling`.
 - Open: three metrics cite `output/meta.json`, which is a run output and not tracked in the repository.
-  `benchmark_results/benchmark.json` is tracked and gives a 118.79 s total against the 153.7 s on the page.
-  Unchanged until the owner decides.
+  Two tracked files disagree with the page and with each other:
+  `benchmark_results/benchmark.json` (1,996,727 faces, 1,991,425 edges, 118.79 s total) and
+  `examples/meta.json` (`FG_Wilson_P_22-6-model.dxf`, 171 MB: 1,996,725 faces, 1,995,544 edges,
+  212.55 s). The page says 1,996,727 faces, 1,991,425 edges, 153.7 s. Unchanged until the owner decides
+  which run the page reports, or a fresh run is committed.
 
 ## Order
 

@@ -84,8 +84,8 @@ Reference files in `$PROJECTS_ROOT\rusmirskopljak.com`:
 ## Outside this repo
 
 - alarmi: raise its pinned sccache to >= 0.20. Tracked in an issue in `ruledicaprio/alarmi`.
-- `$PROJECTS_ROOT\CLAUDE.md` inventory still says `portfolio-rs` on GitHub is "not yet created". The file is
-  installed from `dsh-router\workspace\`; fix it there and run `capture.ps1`.
+- `$PROJECTS_ROOT\CLAUDE.md` inventory row for `portfolio-rs` fixed in `dsh-router` (`194d714`, committed on the
+  laptop, not pushed). The live laptop copy had also missed the 2026-11-30 Loop 2 reviewer line; restored.
 
 Starter prompt:
 
