@@ -89,3 +89,14 @@ Styling, HTMX, islands, the 3 new case studies, the 404 page design, deploy.
 - `npx -y wrangler@4 dev` on the laptop serves `/projects` and all 4 case studies.
 - The gzipped wasm size is recorded here next to the Stage 1 figure (106 KB).
 - The owner has read the 4 ported pages against the live Astro pages.
+
+### Result (2026-12-06, awaiting owner review)
+
+- Measured: wasm 390 KB, **124 KB gzipped** (release, wasm-opt); Stage 1 was 342 KB / 106 KB. +18 KB gzipped
+  for Askama and the four case studies as static data.
+- `cargo test` 10/10 and `clippy --all-targets -D warnings` clean, in the Linux workspace and on the laptop.
+  `wrangler dev` (4.171.0) on both: `/`, `/healthz`, `/projects`, the 4 case studies 200, `/projects/nope` 404.
+- Prose checked line for line against the MDX bodies (DecisionBlocks, islands and imports removed); front matter
+  and decisions round-tripped through a TOML parser and compared with the YAML/props source.
+- `build.rs` rejects, each tried by hand: duplicate `order`, empty `source`, a decision marker twice, missing,
+  or out of range, an unknown `status`, an unknown field.

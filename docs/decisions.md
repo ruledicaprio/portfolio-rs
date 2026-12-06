@@ -24,6 +24,8 @@ Where these differ from [plan.md](plan.md), these win.
 | Release profile | `opt-level = "s"`, `lto = true`, `codegen-units = 1`; **no** `strip = true` | `strip` removes the `target_features` section wasm-bindgen reads; wasm-opt already shrinks the output |
 | Build command | `cargo install -q worker-build@~0.9 && worker-build --release` | wrangler runs it through `cmd.exe` on Windows, where `^` is the escape character: `@^0.9` arrives as `@0.9` and cargo rejects it. `~0.9` means the same here |
 | Content (Stage 2) | `build.rs` parses and validates front matter, renders Markdown to HTML, emits `&'static` Rust data | Bad content fails the build, not a page; no Markdown or TOML parser in the Worker |
+| Markdown options | `pulldown-cmark` with tables and smart punctuation | Astro renders MDX with GFM tables and smartypants by default; the ported prose renders the same (curly quotes, dashes) |
+| Island markers | `<!-- island:name -->` passes through as an HTML comment | Renders nothing until Stage 5, and stays findable in the output |
 
 ## Environment findings (laptop)
 

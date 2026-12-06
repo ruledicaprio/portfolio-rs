@@ -3,15 +3,22 @@ name = "portfolio-rs"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.91"
+license = "MIT OR Apache-2.0"
 publish = false
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+askama = { version = "0.16", default-features = false, features = ["derive", "std"] }
 axum = { version = "0.8", default-features = false }
 tower-service = "0.3"
 worker = { version = "0.9", features = ["http", "axum"] }
+
+[build-dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+serde = { version = "1", features = ["derive"] }
+toml = { version = "1", default-features = false, features = ["std", "serde", "parse"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt"] }

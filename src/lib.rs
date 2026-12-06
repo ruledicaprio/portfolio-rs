@@ -1,6 +1,10 @@
 //! rusmirskopljak.com — Axum on Cloudflare Workers.
 
-use axum::{Router, response::Html, routing::get};
+pub mod content;
+
+use askama::Template;
+use axum::{Router, extract::Path, http::StatusCode, response::Html, routing::get};
+use content::{SYSTEMS, Segment, System};
 use tower_service::Service;
 use worker::{Context, Env, HttpRequest, event};
 
@@ -8,6 +12,8 @@ pub fn router() -> Router {
     Router::new()
         .route("/", get(index))
         .route("/healthz", get(healthz))
+        .route("/projects", get(projects))
+        .route("/projects/{slug}", get(project))
 }
 
 async fn index() -> Html<&'static str> {
@@ -16,6 +22,33 @@ async fn index() -> Html<&'static str> {
 
 async fn healthz() -> &'static str {
     "ok"
+}
+
+#[derive(Template)]
+#[template(path = "projects.html")]
+struct ProjectsPage {
+    systems: &'static [System],
+}
+
+#[derive(Template)]
+#[template(path = "project.html")]
+struct ProjectPage {
+    system: &'static System,
+}
+
+async fn projects() -> Result<Html<String>, StatusCode> {
+    render(ProjectsPage { systems: SYSTEMS })
+}
+
+async fn project(Path(slug): Path<String>) -> Result<Html<String>, StatusCode> {
+    let system = content::system(&slug).ok_or(StatusCode::NOT_FOUND)?;
+    render(ProjectPage { system })
+}
+
+fn render(page: impl Template) -> Result<Html<String>, StatusCode> {
+    page.render()
+        .map(Html)
+        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
 }
 
 #[event(fetch)]
@@ -59,5 +92,41 @@ mod tests {
     #[tokio::test]
     async fn unknown_path_is_404() {
         assert_eq!(get("/nope").await.0, StatusCode::NOT_FOUND);
+    }
+
+    #[tokio::test]
+    async fn projects_lists_four_links() {
+        let (status, body) = get("/projects").await;
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(body.matches("<a href=\"/projects/").count(), 4);
+    }
+
+    #[tokio::test]
+    async fn each_project_renders_its_title() {
+        for s in crate::content::SYSTEMS {
+            let (status, body) = get(&format!("/projects/{}", s.slug)).await;
+            assert_eq!(status, StatusCode::OK, "{}", s.slug);
+            assert!(
+                body.contains(&format!("<h1>{}</h1>", escaped(s.title))),
+                "{}",
+                s.slug
+            );
+            assert_eq!(
+                body.matches("<span>ADR-").count(),
+                s.decisions.len(),
+                "{}",
+                s.slug
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn unknown_project_is_404() {
+        assert_eq!(get("/projects/nope").await.0, StatusCode::NOT_FOUND);
+    }
+
+    /// Askama escapes `&` in text as `&#38;`.
+    fn escaped(s: &str) -> String {
+        s.replace('&', "&#38;")
     }
 }

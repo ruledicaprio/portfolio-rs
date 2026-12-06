@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Projects — Rusmir Skopljak{% endblock %}
+{% block content %}
+<h1>Projects</h1>
+<ul>
+{%- for s in systems %}
+  <li>
+    <article>
+      <p><span>{{ s.status.as_str() }}</span> · <span>{{ s.period }}</span></p>
+      <h2><a href="/projects/{{ s.slug }}">{{ s.title }}</a></h2>
+      <p>{{ s.tagline }}</p>
+      <ul>
+      {%- for t in s.stack.iter().take(5) %}
+        <li>{{ t }}</li>
+      {%- endfor %}
+      </ul>
+    </article>
+  </li>
+{%- endfor %}
+</ul>
+{% endblock %}

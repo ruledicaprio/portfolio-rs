@@ -1,0 +1,15 @@
+<section>
+  <h3><span>ADR-{{ "{:02}"|format(n) }}</span> {{ d.title }}</h3>
+  <dl>
+    <dt>Context</dt><dd>{{ d.context }}</dd>
+    <dt>Options</dt>
+    <dd><ul>
+    {%- for o in d.options %}
+      <li>{{ o }}</li>
+    {%- endfor %}
+    </ul></dd>
+    <dt>Decision</dt><dd>{{ d.decision }}</dd>
+    <dt>Trade-off</dt><dd>{{ d.tradeoff }}</dd>
+    <dt>Verified by</dt><dd>{{ d.verification }}</dd>
+  </dl>
+</section>

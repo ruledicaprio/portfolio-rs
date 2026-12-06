@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ system.title }} — Rusmir Skopljak{% endblock %}
+{% block content %}
+<article>
+  <header>
+    <p><a href="/projects">← all projects</a></p>
+    <p><span>{{ system.status.as_str() }}</span> · <span>{{ system.domain }}</span></p>
+    <h1>{{ system.title }}</h1>
+    <p>{{ system.tagline }}</p>
+    <dl>
+      <dt>role</dt><dd>{{ system.role }}</dd>
+      <dt>period</dt><dd>{{ system.period }}</dd>
+      {%- if let Some(repo) = system.repo %}
+      <dt>source</dt><dd><a href="{{ repo }}" rel="noopener">github</a></dd>
+      {%- endif %}
+    </dl>
+  </header>
+
+  <ul>
+  {%- for t in system.stack %}
+    <li>{{ t }}</li>
+  {%- endfor %}
+  </ul>
+
+  {%- if !system.metrics.is_empty() %}
+  <table>
+    <thead><tr><th>Metric</th><th>Value</th><th>Note</th><th>Source</th></tr></thead>
+    <tbody>
+    {%- for m in system.metrics %}
+      <tr>
+        <td>{{ m.label }}</td>
+        <td>{{ m.value }}</td>
+        <td>{% if let Some(note) = m.note %}{{ note }}{% endif %}</td>
+        <td><code>{{ m.source }}</code></td>
+      </tr>
+    {%- endfor %}
+    </tbody>
+  </table>
+  {%- endif %}
+
+  {% for seg in system.body -%}
+  {%- match seg -%}
+  {%- when Segment::Html(html) -%}
+  {{ html|safe }}
+  {%- when Segment::Decision(i) -%}
+  {%- let n = i + 1 -%}
+  {%- let d = system.decisions[*i] -%}
+  {% include "decision.html" %}
+  {%- endmatch -%}
+  {%- endfor %}
+</article>
+{% endblock %}
